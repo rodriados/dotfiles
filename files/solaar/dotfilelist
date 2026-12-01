@@ -1,0 +1,2 @@
+link linux config.yaml .config/solaar/config.yaml
+link linux rules.yaml  .config/solaar/rules.yaml
