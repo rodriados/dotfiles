@@ -1,0 +1,4 @@
+link always AGENTS.md .config/agents/AGENTS.md
+link always AGENTS.md .claude/CLAUDE.md
+link always AGENTS.md .codex/AGENTS.md
+link always AGENTS.md .gemini/GEMINI.md
