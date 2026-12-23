@@ -5,6 +5,9 @@
 # @copyright 2026-present Rodrigo Siqueira
 set -e
 
+SCRIPTFILE="$(realpath "$0")"
+SCRIPTPATH=$(cd -- "$(dirname "$SCRIPTFILE")" >/dev/null 2>&1; pwd -P)
+
 declare DOTFILES_DIRECTORY="${1:-"$HOME/.dotfiles"}"
 declare GITHUB_REPOSITORY="${2:-"$(whoami)/dotfiles"}"
 
@@ -27,6 +30,14 @@ fi
 # so for the whole process is dangerous and may cause issues.
 if [ "$(id -u)" -eq 0 ]; then
   die "Please, do not start installation as root."
+fi
+
+# Checks whether the bootstrap is running from an already initialized repository.
+# If so, we can skip the download logic and immediately setup the dotfiles.
+if [ "$CODESPACES" = "true" ] || [ -e "$SCRIPTPATH/.git" ]; then
+  cd "$SCRIPTPATH"
+  script/setup.sh
+  exit 0
 fi
 
 # Prompts the user with a question and a default value.
@@ -95,7 +106,6 @@ if [ ! -d "$DOTFILES_DIRECTORY" ]; then
 
   download "$DOTFILES_TARBALL_URL" "$tmpfile"
   extract "$tmpfile" "$DOTFILES_DIRECTORY"
-
   rm "$tmpfile"
 
 else
