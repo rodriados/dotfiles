@@ -15,9 +15,9 @@
   splits.
 - **Line Wrapping:**
   - Hard wrap code lines at **120 columns**.
-  - For documentation and comment lines, wrap after **80 columns** (you may finish
-    the word that crosses column 80, then continue the next word on the following
-    line).
+  - For documentation and comment lines, the last word of a line may start at most
+    at **column 81**. A word may finish after column 80, but the following word must
+    continue on the following line. This document enforces this style as an example.
 - Match existing project formatting, naming conventions, and linter configurations
   when present.
 
