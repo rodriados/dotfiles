@@ -7,14 +7,14 @@
 source "$HOME/.config/dotfiles/shell/prompt.sh"
 
 _bash_prompt_get_container() {
-  if [[ -n "${CONTAINER_ID}" ]];
+  if [[ -n "$CONTAINER_ID" ]];
     then echo -en "${1}[${CONTAINER_ID}] "
   fi
 }
 
 _bash_prompt_get_host() {
   if [[ -n "$SSH_CONNECTION" || -n "$SSH_CLIENT" || -n "$SSH_TTY" ]];
-    then echo -en "${2}@${1} "
+    then echo -en "${2}${1} "
   fi
 }
 
@@ -22,6 +22,16 @@ _bash_prompt_get_user() {
   if [[ "$USER" == "root" ]];
     then echo -en "${2}${1} "
     else echo -en "${3}${1} "
+  fi
+}
+
+_bash_prompt_get_shlvl() {
+  if [[ -n "$CONTAINER_ID" ]];
+    then SHDEPTH="$(( SHLVL - 1 ))"
+    else SHDEPTH="$SHLVL"
+  fi
+  if [[ "$SHDEPTH" -gt 1 ]];
+    then echo -en "${1}>${SHDEPTH} "
   fi
 }
 
@@ -83,6 +93,7 @@ _bash_prompt_generate_theme() {
   local USER_ROOT_STYLE="\[\e[38;5;124m\]"
   local USER_COMMON_STYLE="\[\e[38;5;64m\]"
   local CONTAINER_STYLE="\[\e[38;5;208m\]"
+  local SHLEVEL_STYLE="\[\e[37m\]"
   local DIRECTORY_STYLE="\[\e[38;5;33m\]"
   local GIT_BRANCH_STYLE="\[\e[38;5;166m\]"
   local GIT_STATUS_STYLE="\[\e[38;5;125m\]"
@@ -92,6 +103,7 @@ _bash_prompt_generate_theme() {
     "\$(_bash_prompt_get_container '$CONTAINER_STYLE')"
     "\$(_bash_prompt_get_host '\h' '$HOST_STYLE')"
     "\$(_bash_prompt_get_user '\u' '$USER_ROOT_STYLE' '$USER_COMMON_STYLE')"
+    "\$(_bash_prompt_get_shlvl '$SHLEVEL_STYLE')"
     "\$(_bash_prompt_get_cwd '\w' '$DIRECTORY_STYLE')"
     "\$(_bash_prompt_report_git '$GIT_BRANCH_STYLE' '$GIT_STATUS_STYLE')"
     "\$(_bash_prompt_report_jobs '\j' '$BACKGROUND_JOBS_STYLE')"

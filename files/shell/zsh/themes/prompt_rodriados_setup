@@ -14,7 +14,7 @@ _zsh_prompt_get_container() {
 
 _zsh_prompt_get_host() {
   if [[ -n "$SSH_CONNECTION" || -n "$SSH_CLIENT" || -n "$SSH_TTY" ]];
-    then echo -n "%F{$1}@%m%f "
+    then echo -n "%F{$1}%m%f "
   fi
 }
 
@@ -22,6 +22,16 @@ _zsh_prompt_get_user() {
   if (( EUID == 0 ));
     then echo -n "%F{$1}%n%f "
     else echo -n "%F{$2}%n%f "
+  fi
+}
+
+_zsh_prompt_get_shlvl() {
+  if [[ -n "$CONTAINER_ID" ]];
+    then SHDEPTH="$(( SHLVL - 1 ))"
+    else SHDEPTH="$SHLVL"
+  fi
+  if [[ "$SHDEPTH" -gt 1 ]];
+    then echo -n "%F{$1}>${SHDEPTH}%f "
   fi
 }
 
@@ -68,6 +78,7 @@ _zsh_prompt_generate_theme() {
     "$(_zsh_prompt_get_container 166)"
     "$(_zsh_prompt_get_host 7)"
     "$(_zsh_prompt_get_user 124 64)"
+    "$(_zsh_prompt_get_shlvl 7)"
     "$(_zsh_prompt_get_cwd 33)"
     "$(_zsh_prompt_report_git 166 125)"
     "%(1j.%F{7}&%j%f .)"        # background jobs
